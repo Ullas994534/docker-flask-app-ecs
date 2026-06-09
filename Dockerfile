@@ -1,24 +1,25 @@
-# Base image (OS)
+# get the base image
 
-FROM python:3.14-slim
+FROM python:3.12-slim
 
-# Working directory
+# MAINTAINER ullasbanamagi
+
+# create a working directory to store all the files
 
 WORKDIR /app
 
-# Copy src code to container
+# copy all the source code from the host to the conatiner
 
 COPY . .
 
-# Run the build commands
+# Run the necessary commands required to install the application
 
-RUN pip install -r requirements.txt
-
-# expose port 80
+#indicate the port used
 
 EXPOSE 80
 
-# serve the app / run the app (keep it running)
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Run the application
 
 CMD ["python","run.py"]
-
